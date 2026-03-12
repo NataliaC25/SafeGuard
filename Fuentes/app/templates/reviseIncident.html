@@ -1,0 +1,138 @@
+{% extends "./layout.html" %}
+
+{% block title %}Incidentes{% endblock %}
+
+{% block content %}
+
+<!-- Begin Page Content -->
+
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <h1 class="h3 mb-4 text-gray-800">Revisar incidentes</h1>
+
+    <div class="row">
+
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-5">
+        
+                    <!-- Datos Personales -->
+                    
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="col-lg-12">
+
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Incidentes</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive ">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Ciudadano</th>
+                                    <th>Autoridad</th>
+                                    <th>Tipo de Incidente</th>
+                                    <th>Subtipo de Incidente</th>
+                                    <th>Nivel de Riesgo</th>
+                                    <th>Título</th>
+                                    <th>Ubicación</th>
+                                    <th>Fecha de Registro</th>
+                                    <th>Descripción</th>
+                                    <th>Imagen</th>
+                                    <th>Estado</th>
+                                    <th>Acción</th> 
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for incident in incidents %}
+                                    <tr>
+                                        <td>{{ incident[0] }}</td>
+                                        <td>{{ incident[1] }}</td>
+                                        <td>{{ incident[2] }}</td>
+                                        <td>{{ incident[3] }}</td>
+                                        <td>{{ incident[4] }}</td>
+                                        <td>{{ incident[5] }}</td>
+                                        <td>{{ incident[6] }}</td>
+                                        <td>{{ incident[7] }}</td>
+                                        <td>{{ incident[8] }}</td>
+                                        <td>{{ incident[9] }}</td>
+                                        <td><a href="{{ url_for('get_image', incident_id=incident[0]) }}" target="_blank">Ver Imagen</a></td>
+                                        <td>
+                                            {% if incident[10] == 0 %}
+                                                En curso
+                                            {% elif incident[10] == 1 %}
+                                                Aprobado
+                                            {% elif incident[10] == 2 %}
+                                                Rechazado
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <form action="{{url_for('approveIncident', id=incident[0])}}" method="post" style="display:inline-block; margin-right: 5px;">
+                                                <button type="submit" class="btn btn-success btn-sm" style="width: 100px;" {% if incident[10] != 0 %}disabled{% endif %}>Aprobar</button>
+                                            </form>
+                                            <form action="{{ url_for('rejectIncident', id=incident[0]) }}" method="post" style="display:inline-block;">
+                                                <button type="submit" class="btn btn-danger btn-sm" style="width: 100px;"{% if incident[10] != 0 %}disabled{% endif %}>Rechazar</button>
+                                            </form>                                        
+                                       </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                
+            </div>
+
+            <div class="card shadow mb-4" style="height: 15%;">
+                <div class="card-body">
+                    <form class="user">
+                        <div class="row">
+                            {%if role == 'citizen'%}
+                            <div class="col text-right mb-3">
+                                <a href="{{ url_for('createIncidents') }}" class="btn btn-primary btn-user btn-block">
+                                    Crear nuevo incidente
+                                </a>
+                            </div>
+
+                            <div class="col text-right mb-3">
+                                <a href="{{ url_for('myIncidents') }}" class="btn btn-primary btn-user btn-block">
+                                    Mis incidentes
+                                </a>
+                            </div>
+                            {% endif %}
+
+                            <div class="col text-right mb-3">
+                                <a href="{{ url_for('ongoingIncidents') }}" class="btn btn-primary btn-user btn-block">
+                                    Incidentes en curso
+                                </a>
+                            </div>
+                            {% if  role== 'authority' %}
+                                <div class="col text-right mb-3">
+                                    <a href="" class="btn btn-primary btn-user btn-block">
+                                        Revisar incidentes
+                                    </a>
+                                </div>
+                            {% endif %}
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+</div>
+
+<!-- /.container-fluid -->
+{%endblock%}

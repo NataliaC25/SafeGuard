@@ -1,0 +1,161 @@
+{% extends "./layout.html" %}
+
+{% block title %}Incidentes{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <h1 class="h3 mb-4 text-gray-800">Registrar Incidente</h1>
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-md-9 ">
+
+            <div class="card shadow mb-4 ">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Registrar incidente</h6>
+                </div>
+                <div class="card-body">
+                    <form class="user" method="POST" action="{{url_for('createIncidents')}}" enctype="multipart/form-data">
+                        <div class="form-group row header d-none d-lg-flex d-md-flex">
+                            <div class="col-sm-8 mb-3 mb-sm-0">
+                                <label class="left text-secondary">Título</label>
+                                <input type="text" class="form-control form-control-user" id="exampleSummary"
+                                    name ="summary">
+                            </div>
+                            <div class="col-sm-4 mb-3 mb-sm-0">
+                                <label class="left text-secondary">Fecha</label>
+                                <input type="date" class="form-control form-control-user" id="exampleDate"
+                                    placeholder="{{fechaRegistro}}" name ="incidentDate">
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-sm-4 mb-3 mb-sm-0 " >
+                                <div class="form-group">
+                                    <label class="left text-secondary">Tipo de incidente</label>
+                                    <select class="form-control " placeholder="Select"
+                                        name="incidentType" id="incidentType" style=" border-radius: 10rem; height: 50px">
+                                        <option></option>
+                                        <option>Robo y hurto</option>
+                                        <option>Violencia y agresión</option>
+                                        <option>Accidente de tránsito</option>
+                                        <option>Víctimas de extorsión</option>
+                                        <option>Alteración al orden público</option>
+                                        <option>Homicidios y secuestros</option>  
+                                        <option>Otro</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 mb-3 mb-sm-0">
+                                <label class="left text-secondary">Subincidente</label>
+                                <select class="form-control" name="subIncidentType" id="subIncidentType" style="border-radius: 10rem; height: 50px" disabled>
+                                    <option value="Selecciona un incidente"></option>
+                                </select>
+                            </div>
+
+                            <div class="col-sm-4 mb-3 mb-sm-0">
+                                <label class="left text-secondary">Hora</label>
+                                <input type="time" class="form-control form-control-user" name="incidentTime" id="exampleTime">
+                            </div>
+                        </div>
+
+                        <div class="form-group row header d-none d-lg-flex d-md-flex">
+                            <label class="left text-secondary ">Ubicación</label>
+                            <div class="col-sm-12">
+                            <input type="address" class="form-control form-control-user" id="exampleAddress"
+                                name="address" >
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-sm-8 mb-3 mb-sm-0">
+                                <div class="form-group">
+                                        <label class="left text-secondary">Descripción</label>
+                                        <input type="text" class="form-control form-control-user" id="exampleSummary"
+                                            name="description" >
+                                </div>
+                            </div>
+
+                            <div class="col-sm-4 mb-3 mb-sm-0">
+                                <div class="form-group" style= "color:black;">
+                                        <label class="left text-secondary">Nivel de Riesgo</label>
+                                        <select  class="form-control" placeholder="Tipo de Incidente"
+                                            name="riskLevel" id="exampleRiskLevel" style=" border-radius: 10rem; height: 50px">
+                                            {% for nivel in niveles_riesgo %}
+                                            <option value="{{ nivel }}">{{ nivel }}</option>
+                                            {% endfor %}
+                                        </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <input type="file" class="form-control " id="exampleAddress"
+                                    name="file" >
+                            </div>
+
+                        </div>
+
+                        <button action="submit" class="btn btn-primary btn-user btn-block" >Registrar incidente</button>
+                        {% with messages = get_flashed_messages() %}
+                        {% if messages %}
+                        {% for message in messages %}
+                            <div class="text-center text-gray-900 mb-2">{{message}}</div>
+                        {% endfor %}
+                        {% endif %}
+                        {% endwith %}
+                    </form>
+
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{%endblock%}
+
+{% block scripts%}
+
+<script>
+    const categoriaPrincipal = document.getElementById('incidentType');
+    const subcategoria = document.getElementById('subIncidentType');
+  
+    categoriaPrincipal.addEventListener('change', () => {
+      const categoriaSeleccionada = categoriaPrincipal.value;
+  
+      if (categoriaSeleccionada === '') {
+        subcategoria.disabled = true;
+        subcategoria.innerHTML = '<option value="">Selecciona un incidente</option>';
+        return;
+      }
+  
+      subcategoria.disabled = false;
+      subcategoria.innerHTML = '';
+  
+      // Generar opciones de subcategorías dinámicamente
+      const subcategorias = {
+        'Robo y hurto': ['Hurto simple', 'Robo de vehículos', 'Robo con arma de fuego', 'Robo a mano armada', 'Robo a domicilio', 'Otro'],
+        'Violencia y agresión': ['Agresión física', 'Amenaza de violencia', 'Violencia verbal', 'Violencia psicológica', 'Violencia intrafamiliar', 'Violencia sexual', 'Otro'],
+        'Accidente de tránsito': ['Choque de vehículos', 'Atropello a peatones', 'Atropello a ciclistas', 'Vuelco de vehículo', 'Otro'],
+        'Víctimas de extorsión': ['Extorsión a civil', 'Extorsión a comercio', 'Otro'],
+        'Alteración al orden público': ['Disturbios', 'Riñas', 'Bloqueo de calles', 'Pelea de pandillas', 'Habitante de calle', 'Otro'],
+        'Homicidios y secuestros': ['Homicidio', 'Secuestro'],
+        'Otro': ['Otro'] // Assuming "Otro" category can have subcategories with the same name
+      };
+  
+      for (const subcategoriaItem of subcategorias[categoriaSeleccionada]) {
+        const option = document.createElement('option');
+        option.value = subcategoriaItem;
+        option.textContent = subcategoriaItem;
+        subcategoria.appendChild(option);
+      }
+    });
+  </script>
+
+{%endblock%}

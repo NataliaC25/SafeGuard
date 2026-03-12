@@ -1,0 +1,63 @@
+{% extends "./layout.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+
+<!-- Begin Page Content -->
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <h1 class="h3 mb-4 text-gray-800">Inicio</h1>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Actividades recientes</h6>
+                </div>
+                <div class="card-body d-flex" style="height: 470px;">
+                    <!-- Left Side -->
+                    <div class="col-md-6 d-flex flex-column align-items-center justify-content-center border-right">
+                        <img src="{{ url_for('static', filename='img/policia.png') }}" class="img-fluid mb-3" alt="Imagen" style="width:600px; height: 400px; border-radius: 45px; padding: 20px; margin-top:10px">
+                        <p style="text-align: center; font-size: smaller;">
+                            La Policía Nacional reafirma su compromiso con la seguridad de todos los ciudadanos.<br>Para mejorar la respuesta y el manejo de incidentes.
+                        </p>
+                        <p style="text-align: center; font-size: smaller; color: #28a745;" class="text-primary">
+                            <b>#OrgullosamentePolicía</b>
+                        </p>
+                        
+                    </div>
+
+                    <!-- Right Side -->
+                    <div class = "header d-none d-lg-flex d-md-flex">
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha de Registro</th>
+                                        <th>Hora</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for incident in incidents %}
+                                    <tr class="{{ loop.cycle('table-row-light', 'table-row-dark') }}">
+                                        <td>{{ incident[0] }}</td>
+                                        <td>{{ incident[1] }}</td>
+                                        <td>{{ incident[2] }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- /.container-fluid -->
+
+{% endblock %}

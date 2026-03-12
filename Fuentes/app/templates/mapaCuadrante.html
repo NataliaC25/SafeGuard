@@ -1,0 +1,166 @@
+{% extends "./layout.html" %}
+
+{% block title %}mapaCuadrante{% endblock %}
+
+{% block content %}
+
+<!-- Begin Page Content -->
+
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <h1 class="h3 mb-4 text-gray-800">Mapa de Seguridad</h1>
+
+    <div class="row">
+
+        <div class="col-lg-3">
+
+            <!-- Datos Personales -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Información</h6>
+                </div>
+                <div class="card-body">
+                    <form class="user">
+
+                        <style>
+                            .justify-text {
+                                text-align: justify;
+                            }
+                        </style>
+                        <div class="row">
+                                <div class="col text-right mb-3">
+                                    <p class="justify-text">
+                                        En nuestro mapa interactivo puede encontrar todos los Comandos de atención Inmediata (CAI) de la ciudad de Cartagena, donde cada marca menciona el nombre del CAI y la información de contacto disponible.
+                                    </p>
+                                </div>
+                        </div>
+                        <hr>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Mapa de Seguridad</h6>
+                </div>
+                <div class="card-body">
+                    <!-- Código para incrustar el mapa de Google Maps centrado en Cartagena, Colombia -->
+                    <div id="map" style="height: 600px; width: 100%;"></div>
+                    <script src="https://maps.googleapis.com/maps/api/js?key={{ key }}"></script> 
+                    <script>
+                        function initMap() {
+                            var myLatLng = {lat: 10.39972, lng: -75.51444};
+                            var map = new google.maps.Map(document.getElementById('map'), {
+                                center: myLatLng,
+                                zoom: 13
+                            });
+
+                            var userCircle;
+
+                            // Maneja los errores de geolocalización
+                            function handleLocationError(browserHasGeolocation, pos) {
+                                var infoWindow = new google.maps.InfoWindow({
+                                    position: pos,
+                                    content: browserHasGeolocation ?
+                                        'Error: El servicio de geolocalización falló.' :
+                                        'Error: Tu navegador no soporta geolocalización.'
+                                });
+                                infoWindow.open(map);
+                            }
+
+                            // Obtiene la ubicación actual del usuario y actualiza la posición en el mapa
+                            if (navigator.geolocation) {
+                                navigator.geolocation.watchPosition(function(position) {
+                                    var userLocation = {
+                                        lat: position.coords.latitude,
+                                        lng: position.coords.longitude
+                                    };
+                                    // Centra el mapa en la ubicación actual del usuario
+                                    map.setCenter(userLocation);
+                                    
+                                    // Si ya existe un círculo, se actualiza la posición
+                                    if (userCircle) {
+                                        userCircle.setCenter(userLocation);
+                                    } else {
+                                        // Si no existe un círculo, se crea uno nuevo
+                                        userCircle = new google.maps.Circle({
+                                            strokeColor: '#007BFF',
+                                            strokeOpacity: 0.8,
+                                            strokeWeight: 2,
+                                            fillColor: '#007BFF',
+                                            fillOpacity: 0.35,
+                                            map: map,
+                                            center: userLocation,
+                                            radius: 50 // Radio en metros
+                                        });
+                                    }
+                                }, function(error) {
+                                    console.log('Geolocation error: ' + error.message);
+                                    handleLocationError(true, map.getCenter());
+                                });
+                            } else {
+                                // El navegador no soporta Geolocalización
+                                handleLocationError(false, map.getCenter());
+                            }
+
+                            // Lista de coordenadas de los CAI
+                            var caiLocations = [
+                                { name: 'CAI Laguito', position: { lat: 10.396136969544568, lng: -75.56308742057884 }, phones: ['3215047523', '3215049839'] },
+                                { name: 'CAI Limbo', position: { lat: 10.416582632129948, lng:-75.55136208529956 }, phones: ['3215051038', '3215051037', '3215049835'] },
+                                { name: 'CAI Crespo', position: { lat: 10.442968698680021, lng:-75.52385768988884 }, phones: ['3013560035', '3135462547'] },
+                                { name: 'CAI Manga', position: { lat: 10.41763943855216, lng: -75.54283494061065 }, phones: ['3116835243', '3116837723', '3116832793'] },
+                                { name: 'CAI Centro', position: { lat: 10.422910259555149, lng:-75.54369559174239 }, phones: ['3135423380', '3135466308', '3135456183'] },
+                                { name: 'CAI San Francisco', position: { lat: 10.435533552081925, lng:-75.51555713406981 }, phones: ['3215048642', '3215046335', '3215046287'] },
+                                { name: 'CAI Santa Rita', position: { lat: 10.435751892437224, lng:-75.52801303406989 }, phones: ['3012297605', '3015552104'] },
+                                { name: 'CAI Daniel Lemetre', position: { lat: 10.437651543609274, lng:-75.52144113406985 }, phones: ['3106362303', '3106361232'] },
+                                { name: 'CAI La Quinta', position: { lat: 10.415305397962578, lng:-75.52385110523389 }, phones: ['3106425085', '3106012383'] },
+                                { name: 'CAI La Esperanza', position: { lat: 10.417123834997316, lng:-75.51952973004433 }, phones: ['3135637153', '3106308964', '3135632091', '3135637141'] },
+                                { name: 'CAI Piedra de Bolívar', position: { lat: 10.405245751734663, lng:-75.50736459174257 }, phones: ['3135434852', '3116800048'] },
+                                { name: 'CAI El Bosque', position: { lat: 10.39249528974471, lng:-75.52231932057892 }, phones: ['3215046346', '3107006323', '3215048662'] },
+                                { name: 'CAI Paraguay', position: { lat: 10.39324879535474, lng:-75.48325256290653 }, phones: ['3126890393', '3126890423'] },
+                                { name: 'CAI Ceballos', position: { lat: 10.388309960560028, lng:-75.50298210523422 }, phones: ['3155934519', '3015433492'] },
+                                { name: 'CAI Las Gaviotas', position: { lat: 10.401648509916594, lng:-75.48855744756177 }, phones: ['3135428499', '3135420926'] },
+                                { name: 'CAI Arrocera', position: { lat: 10.407507351350015, lng:-75.49496156290643 }, phones: ['3106029081', '3106030114', '3106030122'] },
+                                { name: 'CAI Los Ejecutivos', position: { lat: 10.398313058185142, lng:-75.49370383407035 }, phones: ['3215041313'] },
+                                { name: 'CAI Blas de Lezo', position: { lat: 10.38744678374832, lng:-75.48625366290663 }, phones: ['3015835101', '3016799810', '3164011191'] },
+                                { name: 'CAI San Pedro', position: { lat: 10.39288455383535, lng:-75.48313937639804 }, phones: ['3112728388'] },
+                                { name: 'CAI El Socorro', position: { lat: 10.384571580056457, lng:-75.48048299174283 }, phones: ['3135495830', '3215043874'] },
+                                { name: 'CAI Nelson Mandela', position: { lat: 10.367007450841502, lng:-75.48411121872596 }, phones: ['3215105177', '3106526858', '3215040099'] },
+                                { name: 'CAI San Fernando - Alameda de la Victoria', position: { lat: 10.379441415937453, lng:-75.47724358988962 }, phones: ['3135430867', '3135424599'] },
+                                { name: 'CAI Fredonia', position: { lat: 10.40262137700445, lng:-75.47438781655418 }, phones: ['3008897349', '3006900689', '3006900653'] },
+                                { name: 'CAI San José de los Campanos', position: { lat: 10.387021401814046, lng:-75.47282590523444 }, phones: ['3155668852', '3155668854', '3155668846'] },
+                                { name: 'CAI Zaragocilla', position: { lat: 10.398646030668916, lng:-75.50234696530075 }, phones: ['3135435812'] }
+                            ];
+
+                            // Agrega marcadores de los CAI en el mapa
+                            caiLocations.forEach(function(cai) {
+                                var marker = new google.maps.Marker({
+                                    position: cai.position,
+                                    map: map,
+                                    title: cai.name
+                                });
+                                var contentString = '<div><strong>' + cai.name + '</strong><br>' +
+                                                    'Teléfonos: ' + cai.phones.join(', ') + '</div>';
+                                var infowindow = new google.maps.InfoWindow({
+                                    content: contentString
+                                });
+                                marker.addListener('click', function() {
+                                    infowindow.open(map, marker);
+                                });
+                            });
+                        }
+                        
+                        initMap();
+                    </script>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock content %}

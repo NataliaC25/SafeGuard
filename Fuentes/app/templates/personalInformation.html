@@ -1,0 +1,109 @@
+{% extends "./layout.html" %}
+
+{% block title %}personalInformation{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <h1 class="h3 mb-4 text-gray-800">Datos personales</h1>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-9">
+
+            <!-- Datos Personales -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Datos Personales</h6>
+                </div>
+                <div class="card-body">
+                    <form class="user" method="POST" action="{{url_for('personalInformation')}}">
+                        <div class="form-group row">
+                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                <label class="left">Nombres</label>
+                                <input type="text" class="form-control form-control-user" id="exampleFirstName"
+                                    value="{{name}}" name="name" disabled>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <label class="left">Dirección</label>
+                                <input type="address" class="form-control form-control-user" id="exampleAddress"
+                                 value="{{address}}" name="address" disabled>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                <label class="left">Apellidos</label>
+                                <input type="text" class="form-control form-control-user" id="exampleLastName"
+                                    value="{{lastName}}" name="lastName" disabled>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <label class="left">Contraseña</label>
+                                <input type="password" class="form-control form-control-user"
+                                 id="exampleInputPassword" placeholder="**********" name ="password" disabled>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                <label class="left">Correo</label>
+                                <input type="email" class="form-control form-control-user" id="exampleInputEmail"
+                                 value="{{email}}" name ="email" disabled>
+                            </div>
+
+                            <div class="col-sm-6 mb-3 mb-sm-0">
+                                <label class="left">Número de teléfono</label>
+                                <input type="phoneNumber" class="form-control form-control-user" id="examplePhoneNumber"
+                                 value="{{phoneNumber}}" name="phoneNumber" disabled>
+                            </div>                                      
+                        </div>
+                        
+                        {% if role == 'Authority' %}
+                        {%endif%}
+
+                        <div class="row justify-content-center">
+                            <div class="col-sm-3">
+                                <div class="col text-right mb-3">
+                                    <button type="button" class="btn btn-primary btn-user btn-block" id="editButton">
+                                     Editar
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="col text-right">
+                                   <button type="submit" class="btn btn-primary btn-user btn-block" id="updateButton" style="display:none;">
+                                       Guardar
+                                   </button>
+                               </div>
+                           </div>
+                        </div>
+                        <hr>
+
+                    </form>
+                </div>
+            </div>
+    </div>
+
+</div>
+<!-- /.container-fluid -->
+{%endblock%}
+{%block scripts%}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var editButton = document.getElementById("editButton");
+        var saveButton = document.getElementById("updateButton");
+        var formInputs = document.querySelectorAll("form.user input");
+
+        editButton.addEventListener("click", function () {
+            for (var i = 0; i < formInputs.length; i++) {
+                formInputs[i].removeAttribute("disabled");
+            }
+            editButton.style.display = "disabled";
+            saveButton.style.display = "block";
+        });
+    });
+</script>
+{%endblock%}
